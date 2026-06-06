@@ -1,0 +1,116 @@
+<h1>Cheesecake Presentation</h1>
+<h3>写真から探す</h3>
+
+<div class="image-with-tags-grid">
+    <div class="image-card">
+        <div class="image-frame">
+            <%= image_tag "rea_cheesecake.jpg" %>
+        </div>
+        <span class="tape">
+            <%= link_to "レアチーズケーキ", rea_tweets_path(1) %>
+        </span>
+    </div>
+    <div class="image-card">
+        <div class="image-frame">
+            <%= image_tag "baked_cheesecake.jpg" %>
+        </div>
+        <span class="tape">
+            <%= link_to "ベイクドチーズケーキ", baked_tweets_path(1) %>
+        </span>
+    </div>
+    <div class="image-card">
+        <div class="image-frame">
+            <%= image_tag "bask2.jpg" %>
+        </div>
+        <span class="tape">
+            <%= link_to "バスクチーズケーキ", bask_tweets_path(1) %>
+        </span>
+    </div>
+    <div class="image-card">
+        <div class="image-frame">
+            <%= image_tag "souffle2.jpg" %>
+        </div>
+        <span class="tape">
+            <%= link_to "スフレチーズケーキ", souffle_tweets_path(1) %>
+        </span>
+    </div>
+    <div class="image-card">
+        <div class="image-frame">
+            <%= image_tag "new_york.jpg" %>
+        </div>
+        <span class="tape">
+            <%= link_to "ニューヨークチーズケーキ", new_york_tweets_path(1) %>
+        </span>
+    </div>
+</div>
+
+
+<h3 id="texture-section">食感から探す</h3>
+
+<!-- 「しっとり」セクション -->
+<h4 class="texture-sub-title">しっとり</h4>
+<div class="texture-grid">
+    <div class="texture-item">
+        <div class="circle-frame">
+            <%= image_tag "rea_cheesecake.jpg" %> 
+        </div>
+        <span class="tape">
+            <%= link_to "レアチーズケーキ", rea_tweets_path(1) %>
+        </span>
+    </div>
+
+     <div class="texture-item">
+        <div class="circle-frame">
+            <%= image_tag "souffle2.jpg" %> 
+        </div>
+        <span class="tape">
+            <%= link_to "スフレチーズケーキ", souffle_tweets_path(1) %>
+        </span>
+    </div>
+</div>
+
+<h4 class="texture-sub-title">ねっとり</h4>
+<div class="texture-grid">
+    <div class="texture-item">
+        <div class="circle-frame">
+            <%= image_tag "baked_cheesecake.jpg" %> 
+        </div>
+        <span class="tape">
+            <%= link_to "ベイクドチーズケーキ", baked_tweets_path(1) %>
+        </span>
+    </div>
+
+    <div class="texture-item">
+        <div class="circle-frame">
+            <%= image_tag "new_york.jpg" %> 
+        </div>
+        <span class="tape">
+            <%= link_to "ニューヨークチーズケーキ", new_york_tweets_path(1) %>
+        </span>
+    </div>
+</div>
+
+<h4 class="texture-sub-title">ほろほろ</h4>
+<div class="texture-grid">
+    <div class="texture-item">
+        <div class="circle-frame">
+            <%= image_tag "bask2.jpg" %> 
+        </div>
+        <span class="tape">
+            <%= link_to "バスクチーズケーキ", bask_tweets_path(1) %>
+        </span>
+    </div>
+</div>
+
+<h4 class="texture-sub-title">シュワシュワ</h4>
+<div class="texture-grid">
+    <div class="texture-item">
+        <div class="circle-frame">
+            <%= image_tag "souffle2.jpg" %> 
+        </div>
+        <span class="tape">
+            <%= link_to "スフレチーズケーキ", souffle_tweets_path(1) %>
+        </span>
+    </div>
+</div>
+

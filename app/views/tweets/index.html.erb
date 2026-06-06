@@ -1,0 +1,109 @@
+<h1>Cheesecake Presentation</h1>
+<h3>投稿一覧</h3>
+<%= link_to "新規投稿へ", new_tweet_path %>
+
+<%= form_tag tweets_path, method: :get, class: 'boards__searchForm' do %>
+  <%= select_tag :tag_id,
+                 options_from_collection_for_select(Tag.all, :id, :name, params[:tag_id]),
+                 {
+                   prompt: 'ジャンルを絞る',
+                   onchange: 'submit(this.form);'
+                 }
+  %>
+<% end %>
+
+<%= link_to "すべて表示", tweets_path, class: "all-btn" %>
+
+<div class="tweets-container">
+  <% @tweets.each do |t| %>
+    <div class="tweet">
+
+      <%= t.name %>
+      <%= t.shop %>
+      <%= t.address %>
+      <%= t.about %>
+      <% if t.picture.attached? %>
+        <%= image_tag t.picture, size: '250x200'%>
+      <% end %>
+      <% t.tags.each do |tag| %>
+        <span class="tag">
+          <%= tag.name %>
+        </span>
+      <% end %>
+
+    </div>
+
+    <%= link_to "詳細へ", tweet_path(t.id) %>
+    <%= link_to "編集する", edit_tweet_path(t.id) %>
+    <%= button_to "削除する", tweet_path(t.id), method: :delete %>
+  <% end %>
+</div>
+
+<div id='map'></div>
+
+<style>
+#map {
+  height: 200px;
+  width: 250px;
+}
+</style>
+
+<script>
+function initMap() {
+
+  // 初期表示位置
+  let latlng = new google.maps.LatLng(38.60, 139.5);
+
+  // 地図デザイン
+  let styles = [
+    {
+      stylers: [
+        { "saturation": 0 },
+        { "lightness": 0 }
+      ]
+    }
+  ];
+
+  let map = new google.maps.Map(document.getElementById('map'), {
+    zoom: 5.5,
+    styles: styles,
+    center: latlng
+  });
+
+  let transitLayer = new google.maps.TransitLayer();
+  transitLayer.setMap(map);
+
+  // 複数マーカー
+  <% @tweets.each do |tweet| %>
+    <% next if tweet.lat.blank? || tweet.lng.blank? %>
+
+    (function() {
+
+      let markerLatLng = {
+        lat: <%= tweet.lat %>,
+        lng: <%= tweet.lng %>
+      };
+
+      let marker = new google.maps.Marker({
+        position: markerLatLng,
+        map: map
+      });
+
+      // マーカークリック時
+      let infowindow = new google.maps.InfoWindow({
+        position: markerLatLng,
+        content: "<a href='<%= tweet_url(tweet.id) %>' target='_blank'><%= tweet.name %></a>"
+      });
+
+      marker.addListener('click', function() {
+        infowindow.open(map, marker);
+      });
+
+    })();
+  <% end %>
+
+}
+</script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBO8I1NtSl0GoCJb5s2UKVIui-BCBjJFAs&callback=initMap" async defer></script>
+

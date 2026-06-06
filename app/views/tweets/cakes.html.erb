@@ -1,0 +1,70 @@
+<h1>Cheesecake Presentation</h1>
+
+<div id="search-header">
+    <h3>商品から探す</h3>
+
+    <div class="search-controls">
+        <%= form_tag cakes_tweets_path, method: :get, class: 'boards_searchForm' do %>
+            <%= select_tag :tag_id,
+                options_from_collection_for_select(Tag.all, :id, :name, params[:tag_id]),
+                {
+                    prompt: 'タグを検索する',
+                    onchange: 'submit(this.form);'
+                }
+            %>
+        <% end %>
+
+        <%= link_to "すべて表示", cakes_tweets_path, class: "all-btn" %>
+    </div>
+</div>
+
+<div class="tweets-container">
+    <% @tweets.each do |t| %>
+        <div class="tweet">
+
+            <div class="tweet-info">
+                <div class="cake-name"><%= t.name %></div>
+                <div class="shop-info"><%= t.shop %></div>
+                <div class="address-info"><%= t.address %></div>
+                <div class="about-text"><%= t.about %></div>
+            
+                <div class="tag-box">
+                    <% cake_types = ["レアチーズケーキ", "ベイクドチーズケーキ", "スフレチーズケーキ", "バスクチーズケーキ", "ニューヨークチーズケーキ"] %>
+                    <% t.tags.each do |tag| %>
+                        <% unless cake_types.include?(tag.name) %>
+                            <span class="tag">
+                                <%= tag.name %>
+                            </span>
+                        <% end %>
+                    <% end %>
+            
+                    <div class="cake_tag">
+                        <% tag_names = t.tags.map(&:name) %>
+
+                        <% if tag_names.include?("レアチーズケーキ") %>
+                            <%= link_to "レアチーズケーキ", rea_tweets_path %>
+                        <% display_baked = tag_names.include?("ベイクドチーズケーキ") %>
+                        <% elsif display_baked %>
+                            <%= link_to "ベイクドチーズケーキ", baked_tweets_path %>
+                        <% elsif tag_names.include?("スフレチーズケーキ") %>
+                            <%= link_to "スフレチーズケーキ", souffle_tweets_path %>
+                        <% elsif tag_names.include?("バスクチーズケーキ") %>
+                            <%= link_to "バスクチーズケーキ", bask_tweets_path %>
+                        <% elsif tag_names.include?("ニューヨークチーズケーキ") %>
+                            <%= link_to "ニューヨークチーズケーキ", new_york_tweets_path %>
+                        <% end %>
+                    </div>
+                </div>
+
+                <%= link_to "詳細へ", tweet_path(t.id), class: "detail-link" %>
+            </div>
+
+            <div class="tweet-media">
+                <% if t.picture.attached? %>
+                    <%= image_tag t.picture %>
+                <% end %>
+            </div>
+
+        </div>
+    <% end %>
+</div>

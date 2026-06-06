@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Cheesecake Presentation" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <div class="app-container">
+
+      <aside class="sidebar">
+        <nav class="sidebar-menu">
+          <p class="menu-title">MENU</p>
+          <ul>
+            <li><%= link_to "写真から探す", image_tweets_path %></li>
+            <li><%= link_to "食感から探す", image_tweets_path(anchor: "texture-section") %></li>
+            <li><%= link_to "商品から探す", cakes_tweets_path %></li>
+          
+            <li class="admin-link"><%= link_to "管理者ページ", tweets_path %></li> 
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <%= yield %>
+      </main>
+
+    </div>
+  </body>
+</html>
