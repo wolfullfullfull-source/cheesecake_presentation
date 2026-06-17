@@ -38,6 +38,13 @@ class TweetsController < ApplicationController
     @comment = Comment.new
   end
 
+  def texture
+    @tweets = Tweet.find(params[:id])
+
+    @comments = @tweet.comments
+    @comment = Comment.new
+  end
+
   def edit
     @tweet = Tweet.find(params[:id])
   end
@@ -59,29 +66,30 @@ class TweetsController < ApplicationController
 
   def rea
     @tweets = Tweet.all
+    @pickup_tweet = Tweet.joins(:tags).where(tags: { name: "レアチーズケーキ" }).last
   end
 
   def baked
     @tweets = Tweet.all
+    @pickup_tweet = Tweet.joins(:tags).where(tags: { name: "ベイクドチーズケーキ" }).last
   end
 
   def bask
     @tweets = Tweet.all
+    @pickup_tweet = Tweet.joins(:tags).where(tags: { name: "バスクチーズケーキ" }).last
   end
 
   def souffle
     @tweets = Tweet.all
+    @pickup_tweet = Tweet.joins(:tags).where(tags: { name: "スフレチーズケーキ" }).last
   end
 
   def new_york
     @tweets = Tweet.all
+    @pickup_tweet = Tweet.joins(:tags).where(tags: { name: "ニューヨークチーズケーキ" }).last
   end
 
   def image
-    @tweets = Tweet.all
-  end
-
-  def texture
     @tweets = Tweet.all
   end
 

@@ -4,12 +4,85 @@
 <div class="intro-container">
     <div class="intro-image-frame">
         <%= image_tag "new_york.jpg" %>
-    </div>
-</div>
 
-<div class="intro-links"> 
-        <%= link_to "写真から探す", image_tweets_path %>
-        <%= link_to "食感から探す", texture_tweets_path %>
-        <%= link_to "商品から探す", cakes_tweets_path %>
+        <div style="display: flex; flex-wrap: wrap; gap: 15px 25px; justify-content: center; margin: 25px auto 5px auto; width: 85%;">
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#しっとり湯煎焼き</span>
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#なめらかな表面</span>
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#濃密ねっとり食感</span>
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#辛口ワインのお供に</span>
+        </div>
+    </div>
+
+    <div class="intro-content-body">
+        <p class="intro-catch">〜しっとり濃厚。なめらかな口どけを楽しむ贅沢な味わい〜</p>
+
+        <div class="intro-text">
+            <p>ニューヨークチーズケーキは、ベイクドチーズケーキの一種として知られるチーズケーキです。しっとりなめらかな口どけと、濃厚でコクのある味わいが特徴で、世界中で親しまれています。</p>
+
+            <p>一般的なベイクドチーズケーキとの大きな違いは、湯煎焼きという製法を用いることです。型の周りにお湯を張った状態でじっくりと焼き上げることで、生地の水分が保たれ、蒸し焼きのようなしっとりとした食感に仕上がります。きめ細かくなめらかな口当たりは、ニューヨークチーズケーキならではの魅力です。</p>
+
+            <p>また、クリームチーズをたっぷり使用しているため、チーズの風味やコクをより強く感じられます。ねっとりとした濃厚な食感とまろやかな味わいは、チーズ好きから高い人気を集めています。</p>
+
+            <p>そのルーツは、ユダヤ系移民によってニューヨークへ持ち込まれたチーズケーキのレシピにあるといわれています。その後、ニューヨークの人々によって親しまれながら独自に発展し、「ニューヨークチーズケーキ」と呼ばれるようになりました。濃厚な味わいと上品な口どけを兼ね備えた、チーズケーキの代表的なスタイルのひとつです。</p>
+        </div>
+
+        <hr style="border: none; border-top: 1px dashed rgba(58, 74, 99,0.15); margin:40px 0;">
+
+        <div class="recipe-section">
+            <p style="font-size: 0.9rem; color: #4a5568; margin-bottom: 15px;">《おすすめ！レンジで簡単》しっとり濃厚NYチーズケーキ</p>
+            <div class="intro-links">
+                <a href="https://oceans-nadia.com/user/259228/recipe/387638" target="_blank" rel="noopener" class="btn-link">
+                    Nadiaでレシピを見る（外部サイトへ）
+                </a>
+            </div>
+        </div>
+    </div>
+
+        <h3 style="margin-top: 80px; margin-bottom: 30px;">今週のおすすめニューヨークチーズケーキ</h3>
+
+    <% if @pickup_tweet.present? %>
+        <div class="tweets-container" style="margin: 0 auto 60px auto;">
+            <div class="tweet" style="text-align: left;">
+                <div class="tweet-info">
+                    <div class="cake-name"><%= @pickup_tweet.name %></div>
+                    <div class="shop-info"><%= @pickup_tweet.shop %></div>
+                    <div class="address-info"><%= @pickup_tweet.address %></div>
+                    <div class="about-text"><%= @pickup_tweet.about %></div>
+                
+                    <div class="tag-box">
+                        <% cake_types = ["レアチーズケーキ", "ベイクドチーズケーキ", "スフレチーズケーキ", "バスクチーズケーキ", "ニューヨークチーズケーキ"] %>
+                        <% @pickup_tweet.tags.each do |tag| %>
+                            <% unless cake_types.include?(tag.name) %>
+                                <span class="tag"><%= tag.name %></span>
+                            <% end %>
+                        <% end %>
+
+                        <!-- ケーキ種別タグを商品一覧と同じクラスで出力 -->
+                        <div class="cake_tag">
+                            <% @pickup_tweet.tags.each do |tag| %>
+                                <% if cake_types.include?(tag.name) %>
+                                    <a><%= tag.name %></a>
+                                <% end %>
+                            <% end %>
+                        </div>
+                    </div>
+                
+                    <!-- ★これで自動的に、投稿された商品の詳細ページへ安全に飛びます -->
+                    <%= link_to "詳細へ", tweet_path(@pickup_tweet.id, from: "intro"), data: { turbo: false }, class: "detail-link" %>
+                </div>
+            
+                <div class="tweet-media">
+                    <% if @pickup_tweet.picture.attached? %>
+                        <%= image_tag @pickup_tweet.picture %>
+                    <% end %>
+                </div>
+            </div>
+        </div>
+    <% else %>
+        <!-- 万が一、まだ「レアチーズケーキ」タグの投稿がない場合の安全装置 -->
+        <p style="text-align: center; color: #718096; margin-bottom: 60px; font-size: 0.95rem;">
+            ただいまおすすめのニューヨークチーズケーキを準備中です。
+        </p>
+    <% end %>
 </div>
 

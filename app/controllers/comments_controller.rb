@@ -4,10 +4,10 @@ class CommentsController < ApplicationController
         comment = tweet.comments.build(comment_params)
         if comment.save
             flash[:success] = "コメントしました"
-            redirect_back(fallback_location: tweets_root_path)
+            redirect_back(fallback_location: tweet_comments_path)
         else
-            flash[:success] = "コメントできませんでした"
-            redirect_back(fallback_location: tweets_root_path)
+            flash[:danger] = "コメントできませんでした"
+            redirect_back(fallback_location: tweet_comments_path)
         end
     end
 

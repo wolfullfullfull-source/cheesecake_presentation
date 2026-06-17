@@ -4,11 +4,85 @@
 <div class="intro-container">
     <div class="intro-image-frame">
         <%= image_tag "rea_cheesecake.jpg" %>
-    </div>
-</div>
 
-<div class="intro-links"> 
-        <%= link_to "写真から探す", image_tweets_path %>
-        <%= link_to "食感から探す", texture_tweets_path %>
-        <%= link_to "商品から探す", cakes_tweets_path %>
+        <div style="display: flex; flex-wrap: wrap; gap: 15px 25px; justify-content: center; margin: 25px auto 5px auto; width: 85%;">
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#火を使わず冷やすだけ</span>
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#さっぱりした味わい</span>
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#しっとり食感</span>
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#フルーツソースと相性◯</span>
+        </div>
+    </div>
+
+    <div class="intro-content-body">
+        <p class="intro-catch">〜またの名をムースフロマージュ<br>なめらかな舌触りと爽やかさが魅力の一品〜</p>
+
+        <div class="intro-text">
+            <p>レアチーズケーキは、スポンジやタルト、砕いたクッキーなどの土台の上に、クリームチーズや生クリームを合わせた生地をのせ、ゼラチンで冷やし固めて作るチーズケーキです。「レア（生）」の名の通りオーブンで焼かずに仕上げるため、なめらかで口どけの良い食感を楽しめます。</p>
+
+            <p>クリーミーなチーズのコクがありながらも、サワークリームやヨーグルト、レモン果汁などを加えることで、さっぱりとした味わいになるのも特徴です。土台のザクザクとした食感とのコントラストも魅力で、食べ方ひとつで異なる食感を味わえます。</p>
+
+            <p>また、フルーツやジャムとの相性が良く、色鮮やかなトッピングが施されたものも多く見られます。見た目の華やかさとかわいらしさから人気が高く、チーズケーキの中でも特に親しまれている種類のひとつです。</p>
+
+            <p>実は「レアチーズケーキ」は和製英語で、フランス語圏では近いタイプのデザートを「ムースフロマージュ」と呼ぶことがあります。チーズの豊かな風味と軽やかな口どけを兼ね備えた、魅力あふれるチーズケーキです。</p>
+        </div>
+
+        <hr style="border: none; border-top: 1px dashed rgba(58, 74, 99,0.15); margin:40px 0;">
+
+        <div class="recipe-section">
+            <p style="font-size: 0.9rem; color: #4a5568; margin-bottom: 15px;">【材料３つ】混ぜて冷やすだけ！タッパーそのままレアチーズケーキ作り方！【卵、バターなし】</p>
+            <div class="intro-links">
+                <a href="https://www.youtube.com/watch?v=2rqQGg7seGA" target="_blank" rel="noopener" class="btn-link">
+                    syun cookingのYouTubeチャンネルへ
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <h3 style="margin-top: 80px; margin-bottom: 30px;">今週のおすすめレアチーズケーキ</h3>
+
+    <% if @pickup_tweet.present? %>
+        <div class="tweets-container" style="margin: 0 auto 60px auto;">
+            <div class="tweet" style="text-align: left;">
+                <div class="tweet-info">
+                    <div class="cake-name"><%= @pickup_tweet.name %></div>
+                    <div class="shop-info"><%= @pickup_tweet.shop %></div>
+                    <div class="address-info"><%= @pickup_tweet.address %></div>
+                    <div class="about-text"><%= @pickup_tweet.about %></div>
+                
+                    <div class="tag-box">
+                        <% cake_types = ["レアチーズケーキ", "ベイクドチーズケーキ", "スフレチーズケーキ", "バスクチーズケーキ", "ニューヨークチーズケーキ"] %>
+                        <% @pickup_tweet.tags.each do |tag| %>
+                            <% unless cake_types.include?(tag.name) %>
+                                <span class="tag"><%= tag.name %></span>
+                            <% end %>
+                        <% end %>
+
+                        <!-- ケーキ種別タグを商品一覧と同じクラスで出力 -->
+                        <div class="cake_tag">
+                            <% @pickup_tweet.tags.each do |tag| %>
+                                <% if cake_types.include?(tag.name) %>
+                                    <a><%= tag.name %></a>
+                                <% end %>
+                            <% end %>
+                        </div>
+                    </div>
+                
+                    <!-- ★これで自動的に、投稿された商品の詳細ページへ安全に飛びます -->
+                    <%= link_to "詳細へ", tweet_path(@pickup_tweet.id, from: "intro"), data: { turbo: false }, class: "detail-link" %>
+                </div>
+            
+                <div class="tweet-media">
+                    <% if @pickup_tweet.picture.attached? %>
+                        <%= image_tag @pickup_tweet.picture %>
+                    <% end %>
+                </div>
+            </div>
+        </div>
+    <% else %>
+        <!-- 万が一、まだ「レアチーズケーキ」タグの投稿がない場合の安全装置 -->
+        <p style="text-align: center; color: #718096; margin-bottom: 60px; font-size: 0.95rem;">
+            ただいまおすすめのレアチーズケーキを準備中です。
+        </p>
+    <% end %>
+
 </div>

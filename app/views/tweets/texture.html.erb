@@ -1,8 +1,106 @@
 <h1>Cheesecake Presentation</h1>
-<h3>食感から探す</h3>
+<h3>商品詳細</h3>
 
-    <%= link_to "レアチーズケーキ", rea_tweets_path %>
-    <%= link_to "ベイクドチーズケーキ", baked_tweets_path %>
-    <%= link_to "バスクチーズケーキ", bask_tweets_path %>
-    <%= link_to "スフレチーズケーキ", souffle_tweets_path %>
-    <%= link_to "ニューヨークチーズケーキ", new_york_tweets_path %>
+<div class="tweet">
+
+    <div class="tweet-info">
+        <div class="cake-name"><%= @tweet.name %></div>
+        <div class="shop-info"><%= @tweet.shop %></div>
+        <div class="address-info"><%= @tweet.address %></div>
+    
+        <div class="about-text"><%= @tweet.about %></div>
+
+        <div class="tag-box">
+            <% cake_types = ["レアチーズケーキ", "ベイクドチーズケーキ", "スフレチーズケーキ", "バスクチーズケーキ", "ニューヨークチーズケーキ"] %>
+            <% @tweet.tags.each do |tag| %>
+                <% unless cake_types.include?(tag.name) %>
+                    <span class="tag">
+                        <%= tag.name %>
+                    </span>
+                <% end %>
+            <% end %>
+            
+            <div class="cake_tag">
+                <% tag_names = @tweet.tags.map(&:name) %>
+
+                <% if tag_names.include?("レアチーズケーキ") %>
+                    <%= link_to "レアチーズケーキ", rea_tweets_path %>
+                <% display_baked = tag_names.include?("ベイクドチーズケーキ") %>
+                <% elsif display_baked %>
+                    <%= link_to "ベイクドチーズケーキ", baked_tweets_path %>
+                <% elsif tag_names.include?("スフレチーズケーキ") %>
+                    <%= link_to "スフレチーズケーキ", souffle_tweets_path %>
+                <% elsif tag_names.include?("バスクチーズケーキ") %>
+                    <%= link_to "バスクチーズケーキ", bask_tweets_path %>
+                <% elsif tag_names.include?("ニューヨークチーズケーキ") %>
+                    <%= link_to "ニューヨークチーズケーキ", new_york_tweets_path %>
+                <% end %>
+            </div>
+        </div>
+
+        <div class="post-date"><%= @tweet.created_at.strftime('%Y/%m/%d') %></div>
+    </div>
+
+    <% if @tweet.picture.attached? %>
+        <div class="tweet-media">
+            <%= image_tag @tweet.picture %>
+        </div>
+    <% end %>
+</div>
+
+
+
+<div class="map-container" style="padding: 0 15px; margin-bottom: 60px;">
+    <div id='map' style="height: 400px; width: 100%; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);"></div>
+</div>
+
+<style>
+#map {
+  height: 600px;
+  width: 100%;
+}
+</style>
+
+<!-- js部分 -->
+<script>
+//初期マップの設定
+let map
+let marker
+function initMap(){
+  geocoder = new google.maps.Geocoder()
+
+  map = new google.maps.Map(document.getElementById('map'), {
+    center:  {lat: <%= @tweet.lat %>, lng: <%= @tweet.lng %>},
+    zoom: 15,
+  });
+
+   marker = new google.maps.Marker({
+    position:  {lat: <%= @tweet.lat %>, lng: <%= @tweet.lng %>},
+    map: map
+  });
+}
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBO8I1NtSl0GoCJb5s2UKVIui-BCBjJFAs&callback=initMap" async defer></script>
+
+
+<div class="comment-wrapper">
+    <h4 class="comment-title">ユーザーのコメント</h4>
+
+    <div class="comment-list">
+        <% @comments.each do |c| %>
+            <div class="comment-item">
+                <p class="comment-content"><%= c.content %></p>
+            </div>
+        <% end %>
+    </div>
+
+    <%= form_with(model: [@tweet, @comment], local: true, class: "comment-form") do |f| %>
+        <%= f.text_area :content, placeholder: "この商品についてコメントを書く...", rows: 3 %>
+        <%= f.submit "コメントする", class: "comment-submit-btn" %>
+    <% end %>
+</div>
+
+<div class="page-actions">
+    <%= link/to
+    <%= link_to "他の商品を見る", cakes_tweets_path, class: "back-btn" %>
+</div>

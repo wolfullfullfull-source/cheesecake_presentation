@@ -1,38 +1,70 @@
 <h1>Cheesecake Presentation</h1>
 <h3>商品詳細</h3>
 
-<div class="tweet">
-    <%= @tweet.name %>
-    <%= @tweet.shop %>
-    <%= @tweet.address %>
-    <%= @tweet.about %>
+<!-- ★ここから2分割のダイナミックレイアウトに進化 -->
+<div class="detail-hero-split">
+    
+    <!-- 左側：ビジュアルエリア（写真を画面いっぱいに魅せる） -->
+    <div class="detail-visual-zone">
+        <% if @tweet.picture.attached? %>
+            <%= image_tag @tweet.picture, class: "detail-main-image" %>
+        <% else %>
+            <div class="detail-image-placeholder">No Image</div>
+        <% end %>
+    </div>
 
-    <% if @tweet.picture.attached? %>
-        <%= image_tag @tweet.picture, size: '250x200' %>
-    <% end %>
+    <!-- 右側：テキストエリア（高級感のある余白とフォント配置） -->
+    <div class="detail-text-zone">
+        <div class="detail-header-group">
+            <span class="detail-shop-name"><%= @tweet.shop %></span>
+            <h2 class="detail-cake-title"><%= @tweet.name %></h2>
+            <p class="detail-address"><%= @tweet.address %></p>
+        </div>
+    
+        <div class="detail-story-text">
+            <p><%= @tweet.about %></p>
+        </div>
 
-    <% @tweet.tags.each do |tag| %>
-        <span class="tag">
-            <%= tag.name %>
-        </span>
-    <% end %>
+        <div class="detail-tag-cluster">
+            <% cake_types = ["レアチーズケーキ", "ベイクドチーズケーキ", "スフレチーズケーキ", "バスクチーズケーキ", "ニューヨークチーズケーキ"] %>
+            
+            <!-- 通常ハッシュタグ -->
+            <div class="regular-tags">
+                <% @tweet.tags.each do |tag| %>
+                    <% unless cake_types.include?(tag.name) %>
+                        <span class="tag"><%= tag.name %></span>
+                    <% end %>
+                <% end %>
+            </div>
+            
+            <!-- 黄色いケーキ種別タグ -->
+            <div class="cake_tag">
+                <% tag_names = @tweet.tags.map(&:name) %>
+                <% if tag_names.include?("レアチーズケーキ") %>
+                    <%= link_to "レアチーズケーキ", rea_tweets_path %>
+                <% elsif tag_names.include?("ベイクドチーズケーキ") %>
+                    <%= link_to "ベイクドチーズケーキ", baked_tweets_path %>
+                <% elsif tag_names.include?("スフレチーズケーキ") %>
+                    <%= link_to "スフレチーズケーキ", souffle_tweets_path %>
+                <% elsif tag_names.include?("バスクチーズケーキ") %>
+                    <%= link_to "バスクチーズケーキ", bask_tweets_path %>
+                <% elsif tag_names.include?("ニューヨークチーズケーキ") %>
+                    <%= link_to "ニューヨークチーズケーキ", new_york_tweets_path %>
+                <% end %>
+            </div>
+        </div>
 
-    <p><%= @tweet.created_at %></p>
-
+        <div class="detail-post-date"><%= @tweet.created_at.strftime('%Y/%m/%d') %></div>
+    </div>
 </div>
 
-<div id='map'></div>
+<!-- 地図エリア（中央寄せ維持） -->
+<div class="map-container">
+    <div id='map'></div>
+</div>
 
-<style>
-#map {
-  height: 600px;
-  width: 100%;
-}
-</style>
-
-<!-- js部分 -->
+<!-- js部分（変更なし） -->
 <script>
-//初期マップの設定
 let map
 let marker
 function initMap(){
@@ -51,18 +83,43 @@ function initMap(){
 </script>
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBO8I1NtSl0GoCJb5s2UKVIui-BCBjJFAs&callback=initMap" async defer></script>
 
-
+<!-- コメントエリア（中央寄せ維持） -->
 <div class="comment-wrapper">
-    <p>コメント</p>
-    <% @comments.each do |c| %>
-        <div>
-            <%= c.content %>
-        </div>
-    <% end %>
-    <%= form_with(model: [@tweet, @comment], local: true) do |f| %>
-        <%= f.text_area :content %>
-        <%= f.submit "コメントする" %>
+    <h4 class="comment-title">ユーザーのコメント</h4>
+
+    <div class="comment-list">
+        <% @comments.each do |c| %>
+            <div class="comment-item">
+                <p class="comment-content"><%= c.content %></p>
+            </div>
+        <% end %>
+    </div>
+
+    <%= form_with(model: [@tweet, @comment], local: true, class: "comment-form") do |f| %>
+        <%= f.text_area :content, placeholder: "この商品についてコメントを書く...", rows: 3 %>
+        <%= f.submit "コメントする", class: "comment-submit-btn" %>
     <% end %>
 </div>
 
-<%= link_to "商品ページに戻る", cakes_tweets_path %>
+<!-- アクションボタン（中央寄せ＆出し分け維持） -->
+<div class="page-actions">
+    <% if params[:from] == "intro" %>
+        <% tag_names = @tweet.tags.map(&:name) %>
+        <% if tag_names.include?("レアチーズケーキ") %>
+            <%= link_to "← 紹介ページに戻る", rea_tweets_path, class: "back-btn" %>
+        <% elsif tag_names.include?("ベイクドチーズケーキ") %>
+            <%= link_to "← 紹介ページに戻る", baked_tweets_path, class: "back-btn" %>
+        <% elsif tag_names.include?("バスクチーズケーキ") %>
+            <%= link_to "← 紹介ページに戻る", bask_tweets_path, class: "back-btn" %>
+        <% elsif tag_names.include?("スフレチーズケーキ") %>
+            <%= link_to "← 紹介ページに戻る", souffle_tweets_path, class: "back-btn" %>
+        <% elsif tag_names.include?("ニューヨークチーズケーキ") %>
+            <%= link_to "← 紹介ページに戻る", new_york_tweets_path, class: "back-btn" %>
+        <% else %>
+            <%= link_to "← 商品ページに戻る", cakes_tweets_path, class: "back-btn" %>
+        <% end %>
+        <%= link_to "他の商品を見る →", cakes_tweets_path, class: "all-btn" %>
+    <% else %>
+        <%= link_to "← 商品ページに戻る", cakes_tweets_path, class: "back-btn" %>
+    <% end %>
+</div>

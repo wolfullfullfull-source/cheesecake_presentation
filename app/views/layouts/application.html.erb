@@ -10,6 +10,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@200;300;500&display=swap" rel="stylesheet">
 
     <%= yield :head %>
 
@@ -22,17 +27,29 @@
   </head>
 
   <body>
-    <div class="app-container">
+    <button id="menu-toggle" class="menu-toggle-btn" aria-label="メニューを開閉">
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
 
+    <div class="app-container">
       <aside class="sidebar">
         <nav class="sidebar-menu">
           <p class="menu-title">MENU</p>
           <ul>
-            <li><%= link_to "写真から探す", image_tweets_path %></li>
+            <li><%= link_to "トップページ", image_tweets_path %></li>
+            <li><%= link_to "写真から探す", image_tweets_path(anchor: "image-section") %></li>
             <li><%= link_to "食感から探す", image_tweets_path(anchor: "texture-section") %></li>
             <li><%= link_to "商品から探す", cakes_tweets_path %></li>
-          
-            <li class="admin-link"><%= link_to "管理者ページ", tweets_path %></li> 
+          </ul>
+
+          <p class="menu-title" style="margin-top: 30px;">ABOUT</p>
+          <ul>
+            <li><%= link_to "レアチーズケーキ", rea_tweets_path, class: "sub-menu-item" %></li>
+            <li><%= link_to "ベイクドチーズケーキ", baked_tweets_path, class: "sub-menu-item" %></li>
+            <li><%= link_to "バスクチーズケーキ", bask_tweets_path, class: "sub-menu-item" %></li>
+            <li><%= link_to "スフレチーズケーキ", souffle_tweets_path, class: "sub-menu-item" %></li>
+            <li><%= link_to "ニューヨークチーズケーキ", new_york_tweets_path, class: "sub-menu-item" %></li>
           </ul>
         </nav>
       </aside>
@@ -40,7 +57,34 @@
       <main class="main-content">
         <%= yield %>
       </main>
-
     </div>
+
+      <footer class="grand-footer">
+        <div class="footer-inner">
+          <div class="footer-logo">
+            <span class="en">Cheesecake Presentation</span>
+            <span class="ja">チーズケーキの本当の素顔</span>
+          </div>
+          
+          <div class="footer-links-cluster">
+            <ul class="footer-nav">
+              <li><%= link_to "トップページ", image_tweets_path %></li>
+              <li><%= link_to "写真から探す", image_tweets_path(anchor: "image-section") %></li>
+              <li><%= link_to "食感から探す", image_tweets_path(anchor: "texture-section") %></li>
+              <li><%= link_to "商品から探す", cakes_tweets_path %></li>
+            </ul>
+            <ul class="footer-nav">
+              <li><%= link_to "レアチーズケーキとは", rea_tweets_path %></li>
+              <li><%= link_to "ベイクドチーズケーキとは", baked_tweets_path %></li>
+              <li><%= link_to "バスクチーズケーキとは", bask_tweets_path %></li>
+              <li><%= link_to "スフレチーズケーキとは", souffle_tweets_path %></li>
+              <li><%= link_to "ニューヨークチーズケーキとは", new_york_tweets_path %></li>
+            </ul>
+          </div>
+          
+          <p class="copyright">&copy; 2026 Cheesecake Presentation. All Rights Reserved.</p>
+        </div>
+      </footer>
+
   </body>
 </html>

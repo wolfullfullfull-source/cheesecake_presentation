@@ -4,11 +4,84 @@
 <div class="intro-container">
     <div class="intro-image-frame">
         <%= image_tag "bask2.jpg" %>
-    </div>
-</div>
 
-<div class="intro-links"> 
-        <%= link_to "写真から探す", image_tweets_path %>
-        <%= link_to "食感から探す", texture_tweets_path %>
-        <%= link_to "商品から探す", cakes_tweets_path %>
+        <div style="display: flex; flex-wrap: wrap; gap: 15px 25px; justify-content: center; margin: 25px auto 5px auto; width: 85%;">
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#高温で一気に焼き上げる</span>
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#ビターな焦げ目</span>
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#中心はとろける</span>
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#深煎りコーヒーと</span>
+        </div>
+    </div>
+
+    <div class="intro-content-body">
+        <p class="intro-catch">〜香ばしい焦げ目と濃厚な口どけが魅力〜</p>
+
+        <div class="intro-text">
+            <p>バスクチーズケーキは、スペインのバスク地方で生まれたチーズケーキです。クリームチーズをたっぷり使用した生地を高温で一気に焼き上げることで、表面にしっかりとした焦げ目をつけるのが特徴です。</p>
+
+            <p>ベイクドチーズケーキと材料はよく似ていますが、クリームチーズの配合量が多く、高温で短時間焼き上げるため、より濃厚でねっとりとした食感に仕上がります。表面の焦げにはカラメルのような香ばしさとほろ苦さがあり、中のクリーミーな生地との絶妙なコントラストを楽しめます。</p>
+
+            <p>また、中心部分はやわらかく、とろけるような口当たりになることが多く、濃厚でありながら最後まで飽きずに味わえるのも魅力です。力強いチーズの風味と独特の食感から、日本でも専門店やコンビニで数多くの商品が販売されるほど人気を集めています。</p>
+
+            <p>発祥は、スペイン・バスク地方の都市サン・セバスティアンにある料理店のデザートといわれています。現地ではお酒とともに楽しまれることもあり、その個性的なおいしさが世界中へ広まりました。「バスクチーズケーキ」という呼び名も、日本で広く定着しています。</p>
+        </div>
+
+        <hr style="border: none; border-top: 1px dashed rgba(58, 74, 99,0.15); margin:40px 0;">
+
+        <div class="recipe-section">
+            <p style="font-size: 0.9rem; color: #4a5568; margin-bottom: 15px;">簡単【バスクチーズケーキ】混ぜて焼くだけ♪</p>
+            <div class="intro-links">
+                <a href="https://oceans-nadia.com/user/649632/recipe/431196" target="_blank" rel="noopener" class="btn-link">
+                    Nadiaでレシピを見る（外部サイトへ）
+                </a>
+            </div>
+        </div>
+    </div>
+
+        <h3 style="margin-top: 80px; margin-bottom: 30px;">今週のおすすめバスクチーズケーキ</h3>
+
+    <% if @pickup_tweet.present? %>
+        <div class="tweets-container" style="margin: 0 auto 60px auto;">
+            <div class="tweet" style="text-align: left;">
+                <div class="tweet-info">
+                    <div class="cake-name"><%= @pickup_tweet.name %></div>
+                    <div class="shop-info"><%= @pickup_tweet.shop %></div>
+                    <div class="address-info"><%= @pickup_tweet.address %></div>
+                    <div class="about-text"><%= @pickup_tweet.about %></div>
+                
+                    <div class="tag-box">
+                        <% cake_types = ["レアチーズケーキ", "ベイクドチーズケーキ", "スフレチーズケーキ", "バスクチーズケーキ", "ニューヨークチーズケーキ"] %>
+                        <% @pickup_tweet.tags.each do |tag| %>
+                            <% unless cake_types.include?(tag.name) %>
+                                <span class="tag"><%= tag.name %></span>
+                            <% end %>
+                        <% end %>
+
+                        <!-- ケーキ種別タグを商品一覧と同じクラスで出力 -->
+                        <div class="cake_tag">
+                            <% @pickup_tweet.tags.each do |tag| %>
+                                <% if cake_types.include?(tag.name) %>
+                                    <a><%= tag.name %></a>
+                                <% end %>
+                            <% end %>
+                        </div>
+                    </div>
+                
+                    <!-- ★これで自動的に、投稿された商品の詳細ページへ安全に飛びます -->
+                    <%= link_to "詳細へ", tweet_path(@pickup_tweet.id, from: "intro"), data: { turbo: false }, class: "detail-link" %>
+                </div>
+            
+                <div class="tweet-media">
+                    <% if @pickup_tweet.picture.attached? %>
+                        <%= image_tag @pickup_tweet.picture %>
+                    <% end %>
+                </div>
+            </div>
+        </div>
+    <% else %>
+        <!-- 万が一、まだ「レアチーズケーキ」タグの投稿がない場合の安全装置 -->
+        <p style="text-align: center; color: #718096; margin-bottom: 60px; font-size: 0.95rem;">
+            ただいまおすすめのバスクチーズケーキを準備中です。
+        </p>
+    <% end %>
 </div>

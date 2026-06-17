@@ -1,116 +1,168 @@
+<section class="hero-section">
+    <div class="hero-slider">
+        <div class="slide-item" style="background-image: url('<%= image_path("titleimage.jpeg") %>');"></div>
+        <div class="slide-item" style="background-image: url('<%= image_path("handcake.jpeg") %>');"></div>
+        <div class="slide-item" style="background-image: url('<%= image_path("Jerry Cheese cake.jpeg") %>');"></div>
+        <div class="slide-item" style="background-image: url('<%= image_path("spooncake.jpeg") %>');"></div>
+    </div>
+    <div class="hero-image-overlay"></div>
+
+    <div class="hero-inner">
+        <p class="hero-sub">“Discover Your Cheesecake”</p>
+        <h2 class="hero-catch">
+            知らなかった、<br>
+            チーズケーキの、本当の素顔。
+        </h2>
+        <p class="hero-lead">
+            「チーズケーキはどれも同じ」そう思っていませんか？<br>
+            濃厚でしっとり崩れるもの、シュワっと儚く消えるもの、個性豊かな五つの表情。<br>
+            かつて苦手だったあなたも、まだ見ぬ一皿にきっと恋をする。<br>
+            さあ、あなただけの特別なチーズケーキを探しに。
+        </p>
+        <a href="#content-start" class="scroll-down-pointer">
+        <span>Scroll</span>
+        </a>
+    </div>
+</section>
+
+<div id="content-start"></div>
+
 <h1>Cheesecake Presentation</h1>
-<h3>写真から探す</h3>
+<h3 id="image-section">写真から探す</h3>
 
 <div class="image-with-tags-grid">
+    <!-- 1. レアチーズケーキ -->
     <div class="image-card">
-        <div class="image-frame">
-            <%= image_tag "rea_cheesecake.jpg" %>
-        </div>
-        <span class="tape">
-            <%= link_to "レアチーズケーキ", rea_tweets_path(1) %>
-        </span>
+        <%= link_to rea_tweets_path(1), class: "card-link-wrapper" do %>
+            <div class="image-frame">
+                <%= image_tag "rea_cheesecake.jpg" %>
+            </div>
+            <span class="tape">レアチーズケーキ</span>
+        <% end %>
     </div>
+
+    <!-- 2. ベイクドチーズケーキ -->
     <div class="image-card">
-        <div class="image-frame">
-            <%= image_tag "baked_cheesecake.jpg" %>
-        </div>
-        <span class="tape">
-            <%= link_to "ベイクドチーズケーキ", baked_tweets_path(1) %>
-        </span>
+        <%= link_to baked_tweets_path(1), class: "card-link-wrapper" do %>
+            <div class="image-frame">
+                <%= image_tag "baked_cheesecake.jpg" %>
+            </div>
+            <span class="tape">ベイクドチーズケーキ</span>
+        <% end %>
     </div>
+
+    <!-- 3. バスクチーズケーキ -->
     <div class="image-card">
-        <div class="image-frame">
-            <%= image_tag "bask2.jpg" %>
-        </div>
-        <span class="tape">
-            <%= link_to "バスクチーズケーキ", bask_tweets_path(1) %>
-        </span>
+        <%= link_to bask_tweets_path(1), class: "card-link-wrapper" do %>
+            <div class="image-frame">
+                <%= image_tag "bask2.jpg" %>
+            </div>
+            <span class="tape">バスクチーズケーキ</span>
+        <% end %>
     </div>
+
+    <!-- 4. スフレチーズケーキ -->
     <div class="image-card">
-        <div class="image-frame">
-            <%= image_tag "souffle2.jpg" %>
-        </div>
-        <span class="tape">
-            <%= link_to "スフレチーズケーキ", souffle_tweets_path(1) %>
-        </span>
+        <%= link_to souffle_tweets_path(1), class: "card-link-wrapper" do %>
+            <div class="image-frame">
+                <%= image_tag "souffle2.jpg" %>
+            </div>
+            <span class="tape">スフレチーズケーキ</span>
+        <% end %>
     </div>
+
+    <!-- 5. ニューヨークチーズケーキ -->
     <div class="image-card">
-        <div class="image-frame">
-            <%= image_tag "new_york.jpg" %>
-        </div>
-        <span class="tape">
-            <%= link_to "ニューヨークチーズケーキ", new_york_tweets_path(1) %>
-        </span>
+        <%= link_to new_york_tweets_path(1), class: "card-link-wrapper" do %>
+            <div class="image-frame">
+                <%= image_tag "new_york.jpg" %>
+            </div>
+            <span class="tape">ニューヨークチーズケーキ</span>
+        <% end %>
     </div>
 </div>
 
 
 <h3 id="texture-section">食感から探す</h3>
 
-<!-- 「しっとり」セクション -->
 <h4 class="texture-sub-title">しっとり</h4>
 <div class="texture-grid">
+    <!-- レアチーズケーキ -->
     <div class="texture-item">
-        <div class="circle-frame">
-            <%= image_tag "rea_cheesecake.jpg" %> 
-        </div>
-        <span class="tape">
-            <%= link_to "レアチーズケーキ", rea_tweets_path(1) %>
-        </span>
+        <%= link_to rea_tweets_path(1), class: "card-link-wrapper" do %>
+            <div class="circle-frame">
+                <%= image_tag "rea_cheesecake.jpg" %> 
+            </div>
+            <span class="tape">レアチーズケーキ</span>
+        <% end %>
     </div>
 
-     <div class="texture-item">
-        <div class="circle-frame">
-            <%= image_tag "souffle2.jpg" %> 
-        </div>
-        <span class="tape">
-            <%= link_to "スフレチーズケーキ", souffle_tweets_path(1) %>
-        </span>
+    <!-- スフレチーズケーキ -->
+    <div class="texture-item">
+        <%= link_to souffle_tweets_path(1), class: "card-link-wrapper" do %>
+            <div class="circle-frame">
+                <%= image_tag "souffle2.jpg" %> 
+            </div>
+            <span class="tape">スフレチーズケーキ</span>
+        <% end %>
     </div>
 </div>
 
 <h4 class="texture-sub-title">ねっとり</h4>
 <div class="texture-grid">
+    <!-- ベイクドチーズケーキ -->
     <div class="texture-item">
-        <div class="circle-frame">
-            <%= image_tag "baked_cheesecake.jpg" %> 
-        </div>
-        <span class="tape">
-            <%= link_to "ベイクドチーズケーキ", baked_tweets_path(1) %>
-        </span>
+        <%= link_to baked_tweets_path(1), class: "card-link-wrapper" do %>
+            <div class="circle-frame">
+                <%= image_tag "baked_cheesecake.jpg" %> 
+            </div>
+            <span class="tape">ベイクドチーズケーキ</span>
+        <% end %>
     </div>
 
+    <!-- ニューヨークチーズケーキ -->
     <div class="texture-item">
-        <div class="circle-frame">
-            <%= image_tag "new_york.jpg" %> 
-        </div>
-        <span class="tape">
-            <%= link_to "ニューヨークチーズケーキ", new_york_tweets_path(1) %>
-        </span>
+        <%= link_to new_york_tweets_path(1), class: "card-link-wrapper" do %>
+            <div class="circle-frame">
+                <%= image_tag "new_york.jpg" %> 
+            </div>
+            <span class="tape">ニューヨークチーズケーキ</span>
+        <% end %>
+    </div>
+
+    <!-- バスクチーズケーキ -->
+    <div class="texture-item">
+        <%= link_to bask_tweets_path(1), class: "card-link-wrapper" do %>
+            <div class="circle-frame">
+                <%= image_tag "bask2.jpg" %> 
+            </div>
+            <span class="tape">バスクチーズケーキ</span>
+        <% end %>
     </div>
 </div>
 
 <h4 class="texture-sub-title">ほろほろ</h4>
 <div class="texture-grid">
+    <!-- ベイクドチーズケーキ -->
     <div class="texture-item">
-        <div class="circle-frame">
-            <%= image_tag "bask2.jpg" %> 
-        </div>
-        <span class="tape">
-            <%= link_to "バスクチーズケーキ", bask_tweets_path(1) %>
-        </span>
+        <%= link_to baked_tweets_path(1), class: "card-link-wrapper" do %>
+            <div class="circle-frame">
+                <%= image_tag "baked_cheesecake.jpg" %> 
+            </div>
+            <span class="tape">ベイクドチーズケーキ</span>
+        <% end %>
     </div>
 </div>
 
 <h4 class="texture-sub-title">シュワシュワ</h4>
 <div class="texture-grid">
+    <!-- スフレチーズケーキ -->
     <div class="texture-item">
-        <div class="circle-frame">
-            <%= image_tag "souffle2.jpg" %> 
-        </div>
-        <span class="tape">
-            <%= link_to "スフレチーズケーキ", souffle_tweets_path(1) %>
-        </span>
+        <%= link_to souffle_tweets_path(1), class: "card-link-wrapper" do %>
+            <div class="circle-frame">
+                <%= image_tag "souffle2.jpg" %> 
+            </div>
+            <span class="tape">スフレチーズケーキ</span>
+        <% end %>
     </div>
 </div>
-

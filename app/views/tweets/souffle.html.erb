@@ -4,12 +4,85 @@
 <div class="intro-container">
     <div class="intro-image-frame">
         <%= image_tag "souffle2.jpg" %>
-    </div>
-</div>
 
-<div class="intro-links"> 
-        <%= link_to "写真から探す", image_tweets_path %>
-        <%= link_to "食感から探す", texture_tweets_path %>
-        <%= link_to "商品から探す", cakes_tweets_path %>
+        <div style="display: flex; flex-wrap: wrap; gap: 15px 25px; justify-content: center; margin: 25px auto 5px auto; width: 85%;">
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#優しく蒸し焼き</span>
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#ふんわり焼き色</span>
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#しゅわっと溶ける口どけ</span>
+            <span style="color: #3a4a63; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-bottom: 1px solid rgba(58, 74, 99, 0.4); padding-bottom: 4px;">#ダージリンティーと</span>
+        </div>
+    </div>
+
+    <div class="intro-content-body">
+        <p class="intro-catch">〜ふわふわ食感が魅力。日本生まれの優しい味わい〜</p>
+
+        <div class="intro-text">
+            <p>スフレチーズケーキは、ふんわりとした軽い食感が特徴のチーズケーキです。濃厚なタイプのチーズケーキとは異なり、口の中でシュワっと溶けるようなやさしい口当たりと、さっぱりとした味わいを楽しめます。</p>
+
+            <p>最大の特徴は、卵白を泡立てて作ったメレンゲを生地に加え、湯煎で蒸し焼きにする製法です。たっぷりと含まれた空気によって生地がふっくらと膨らみ、きめ細かくやわらかな食感に仕上がります。</p>
+
+            <p>また、軽やかな口どけと上品な甘さから、たくさん食べても重たく感じにくいのも魅力です。チーズの風味を感じながらも後味はすっきりとしており、幅広い世代に親しまれています。</p>
+
+            <p>「スフレ」とはフランス語で「ふくらんだ」という意味ですが、実はスフレチーズケーキの発祥は日本といわれています。そのやさしい食感は海外でも高く評価されており、「Japanese Cotton Cheesecake」として世界中で親しまれています。昔ながらの洋菓子店から人気パティスリーまで幅広く愛される、日本を代表するチーズケーキのひとつです。</p>
+        </div>
+
+        <hr style="border: none; border-top: 1px dashed rgba(58, 74, 99,0.15); margin:40px 0;">
+
+        <div class="recipe-section">
+            <p style="font-size: 0.9rem; color: #4a5568; margin-bottom: 15px;">手軽に簡単。ある材料でスフレチーズケーキ</p>
+            <div class="intro-links">
+                <a href="https://cookpad.com/jp/recipes/18494159" target="_blank" rel="noopener" class="btn-link">
+                    Cookpadでレシピを見る（外部サイトへ）
+                </a>
+            </div>
+        </div>
+    </div>
+
+        <h3 style="margin-top: 80px; margin-bottom: 30px;">今週のおすすめスフレチーズケーキ</h3>
+
+    <% if @pickup_tweet.present? %>
+        <div class="tweets-container" style="margin: 0 auto 60px auto;">
+            <div class="tweet" style="text-align: left;">
+                <div class="tweet-info">
+                    <div class="cake-name"><%= @pickup_tweet.name %></div>
+                    <div class="shop-info"><%= @pickup_tweet.shop %></div>
+                    <div class="address-info"><%= @pickup_tweet.address %></div>
+                    <div class="about-text"><%= @pickup_tweet.about %></div>
+                
+                    <div class="tag-box">
+                        <% cake_types = ["レアチーズケーキ", "ベイクドチーズケーキ", "スフレチーズケーキ", "バスクチーズケーキ", "ニューヨークチーズケーキ"] %>
+                        <% @pickup_tweet.tags.each do |tag| %>
+                            <% unless cake_types.include?(tag.name) %>
+                                <span class="tag"><%= tag.name %></span>
+                            <% end %>
+                        <% end %>
+
+                        <!-- ケーキ種別タグを商品一覧と同じクラスで出力 -->
+                        <div class="cake_tag">
+                            <% @pickup_tweet.tags.each do |tag| %>
+                                <% if cake_types.include?(tag.name) %>
+                                    <a><%= tag.name %></a>
+                                <% end %>
+                            <% end %>
+                        </div>
+                    </div>
+                
+                    <!-- ★これで自動的に、投稿された商品の詳細ページへ安全に飛びます -->
+                    <%= link_to "詳細へ", tweet_path(@pickup_tweet.id, from: "intro"), data: { turbo: false }, class: "detail-link" %>
+                </div>
+            
+                <div class="tweet-media">
+                    <% if @pickup_tweet.picture.attached? %>
+                        <%= image_tag @pickup_tweet.picture %>
+                    <% end %>
+                </div>
+            </div>
+        </div>
+    <% else %>
+        <!-- 万が一、まだ「レアチーズケーキ」タグの投稿がない場合の安全装置 -->
+        <p style="text-align: center; color: #718096; margin-bottom: 60px; font-size: 0.95rem;">
+            ただいまおすすめのスフレチーズケーキを準備中です。
+        </p>
+    <% end %>
 </div>
 
