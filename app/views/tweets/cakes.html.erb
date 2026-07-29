@@ -6,7 +6,7 @@
     <div class="search-controls">
         <%= form_tag cakes_tweets_path, method: :get, class: 'boards_searchForm' do %>
             <%= select_tag :tag_id,
-                options_from_collection_for_select(Tag.select(:name, :id).group(:name), :id, :name, params[:tag_id]),
+                options_from_collection_for_select(Tag.select(:name, :id).distinct, :id, :name, params[:tag_id]),
                 {
                     prompt: 'タグを検索する',
                     onchange: 'submit(this.form);'
